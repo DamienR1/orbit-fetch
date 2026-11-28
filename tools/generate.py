@@ -28,6 +28,9 @@ PALS={
  'moon':['#3a3a48','#6b6b7a','#9a98a3','#c9c4bb','#e8e2d6'],
  'purple':['#241a3a','#4b3370','#7b5aa6','#c08ad1','#f0d0e8'],
  'neptune':['#16304d','#2d5f8a','#4f86b0','#6fa8c7','#a9d1e3'],
+ 'desert':['#3a1e14','#7a3a1e','#b8622e','#d8925a','#f0c890'],
+ 'toxic':['#14281e','#2e5a32','#5a9a3c','#a8d05a','#e4f5a0'],
+ 'venus':['#6a5a3a','#b8a070','#e0cc98','#f3e6c8','#fffaf0'],
  'rock':['#2a2630','#5a5260','#7d7268','#a3978a','#cfc3ad'],
 }
 
@@ -46,6 +49,9 @@ def surface(N, kind, seed, L, nx=None, ny=None, nz=None, inside=None):
     if kind=='gas': val=np.sin((v*9+tx*1.6)*np.pi)*.5+.5
     elif kind=='purple': val=np.sin((v*6+tx*2.2)*np.pi)*.5+.5
     elif kind=='neptune': val=np.sin((v*5+tx*1.2)*np.pi)*.3+.5
+    elif kind=='desert': val=np.sin((v*4+tx*2.6)*np.pi)*.35+tx*.4+.2
+    elif kind=='toxic': val=np.sin((v*7+tx*2.0)*np.pi)*.5+.5
+    elif kind=='venus': val=np.sin((v*3+u*1.5+tx*3.0)*np.pi)*.4+.5
     elif kind=='earth': val=np.where(tx<.5,tx*.9,0.55+tx*.45)
     elif kind=='lava':
         val=tx*.4; extra=np.abs(fbm(256,seed+9,6,3)-.5)[V,U]<.05
@@ -159,6 +165,8 @@ def asteroids(W=84,H=56):
 
 if __name__=='__main__':
     ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import extras
     SCALE=10   # pre-upscale with nearest-neighbour so kitty's resize keeps pixels sharp
     items=[
      ('earth',  planet(32,'earth',3,135)),
@@ -169,6 +177,11 @@ if __name__=='__main__':
      ('violet', planet(32,'purple',13,230,(24,['#f0d0e8','#c08ad1','#7b5aa6']))),
      ('neptune',planet(32,'neptune',6,80,(0,['#e6f1f5','#a9d1e3','#6fa8c7']))),
      ('sun',sun()),('solar-system',solar_system()),('asteroids',asteroids()),
+     ('desert', planet(32,'desert',17,120)),
+     ('toxic',  planet(32,'toxic',23,320,(-30,['#e4f5a0','#a8d05a','#5a9a3c']))),
+     ('venus',  planet(32,'venus',29,60)),
+     ('black-hole',extras.black_hole()),('comet',extras.comet()),('galaxy',extras.galaxy()),
+     ('rocket',extras.rocket_detailed()),('satellite',extras.satellite_detailed()),
     ]
     os.makedirs(os.path.join(ROOT,'planets'),exist_ok=True)
     for n,im in items:
@@ -180,7 +193,7 @@ if __name__=='__main__':
         for i in row:
             b=i.resize((i.width*sc,i.height*sc),Image.NEAREST); s.alpha_composite(b,(x,(H-b.height)//2)); x+=b.width+pad
         return s
-    a=sheet([im for _,im in items[:7]]); b=sheet([im for _,im in items[7:]])
-    out=Image.new('RGBA',(max(a.width,b.width),a.height+b.height),(17,27,48,255))
-    out.alpha_composite(a,((out.width-a.width)//2,0)); out.alpha_composite(b,((out.width-b.width)//2,a.height))
+    rows=[sheet([im for _,im in items[i:j]]) for i,j in ((0,7),(7,13),(13,18))]
+    out=Image.new('RGBA',(max(r.width for r in rows),sum(r.height for r in rows)),(17,27,48,255)); y=0
+    for r in rows: out.alpha_composite(r,((out.width-r.width)//2,y)); y+=r.height
     out.save(os.path.join(ROOT,'preview.png'))

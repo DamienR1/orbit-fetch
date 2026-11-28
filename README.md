@@ -4,7 +4,7 @@ A random pixel planet next to your system info every time you open kitty. It's m
 
 ![The planets](preview.png)
 
-Earth, Saturn, lava, ice, moon, a violet ringed giant, Neptune, the sun, the solar system and an asteroid field.
+18 in all. Planets: Earth, Saturn, lava, ice, moon, a violet ringed giant, Neptune, desert, a toxic ringed world and Venus. Space: the sun, the solar system, an asteroid field, a black hole, a comet, a galaxy, a rocket and a satellite.
 
 ## Install
 
