@@ -1,0 +1,33 @@
+// orbit-fetch fallback config (Retro Orbit "orbit" colors).
+// If ~/.config/fastfetch/retro-orbit.jsonc exists, orbit-fetch uses that instead,
+// so the colors follow `retro-theme`.
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "builtin",
+    "source": "arch_small",
+    "padding": { "top": 1, "left": 2, "right": 3 }
+  },
+  "display": {
+    "separator": "  ",
+    "color": {
+      "keys": "38;2;232;116;44",
+      "title": "38;2;233;180;76",
+      "output": "38;2;243;230;200"
+    }
+  },
+  "modules": [
+    "title",
+    { "type": "separator", "string": "-" },
+    { "type": "os", "key": "os" },
+    { "type": "host", "key": "host" },
+    { "type": "kernel", "key": "kernel" },
+    { "type": "wm", "key": "wm" },
+    { "type": "shell", "key": "shell" },
+    { "type": "terminal", "key": "term" },
+    { "type": "memory", "key": "mem" },
+    { "type": "battery", "key": "pwr" },
+    "break",
+    { "type": "colors", "symbol": "block" }
+  ]
+}

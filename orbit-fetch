@@ -1,0 +1,67 @@
+#!/usr/bin/env bash
+# orbit-fetch: fastfetch with a random pixel planet on the left (kitty).
+#
+#   orbit-fetch            random planet
+#   orbit-fetch saturn     a specific one
+#   orbit-fetch --list     show the names
+#
+# Settings (environment variables, all optional):
+#   ORBIT_FETCH_HEIGHT   logo height in terminal rows        (default 14)
+#   ORBIT_FETCH_MAXW     widest the logo may get, in columns  (default 44)
+#   ORBIT_FETCH_CELL     cell height / cell width of your font (default 2.1)
+#   ORBIT_FETCH_ONLY     space-separated names to pick from, e.g. "earth saturn sun"
+#   ORBIT_FETCH_CONFIG   fastfetch config to use
+
+set -u
+SHARE="${ORBIT_FETCH_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/orbit-fetch}"
+PLANETS="$SHARE/planets"
+CONF_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+
+command -v fastfetch >/dev/null 2>&1 || { echo "orbit-fetch: fastfetch is not installed" >&2; exit 1; }
+
+# Which fastfetch config: yours > Retro Orbit's > the one that ships with orbit-fetch
+if [ -n "${ORBIT_FETCH_CONFIG:-}" ]; then CFG="$ORBIT_FETCH_CONFIG"
+elif [ -f "$CONF_HOME/fastfetch/retro-orbit.jsonc" ]; then CFG="$CONF_HOME/fastfetch/retro-orbit.jsonc"
+else CFG="$SHARE/fastfetch.jsonc"
+fi
+
+shopt -s nullglob
+all=("$PLANETS"/*.png)
+[ ${#all[@]} -gt 0 ] || { echo "orbit-fetch: no planets in $PLANETS" >&2; exec fastfetch -c "$CFG"; }
+
+if [ "${1:-}" = "--list" ] || [ "${1:-}" = "-l" ]; then
+  for f in "${all[@]}"; do n=${f##*/}; echo "${n%.png}"; done; exit 0
+fi
+
+if [ -n "${1:-}" ]; then
+  PNG="$PLANETS/$1.png"
+  [ -f "$PNG" ] || { echo "orbit-fetch: no planet called '$1' (try --list)" >&2; exit 1; }
+else
+  pool=()
+  if [ -n "${ORBIT_FETCH_ONLY:-}" ]; then
+    for n in $ORBIT_FETCH_ONLY; do [ -f "$PLANETS/$n.png" ] && pool+=("$PLANETS/$n.png"); done
+  fi
+  [ ${#pool[@]} -gt 0 ] || pool=("${all[@]}")
+  PNG="${pool[RANDOM % ${#pool[@]}]}"
+fi
+
+# Not in kitty? Just run fastfetch with its normal logo.
+if [ -z "${KITTY_WINDOW_ID:-}" ] && [ "${TERM:-}" != "xterm-kitty" ]; then
+  exec fastfetch -c "$CFG"
+fi
+
+# Read the PNG's pixel size from its header (bytes 16-23, big-endian)
+read -r w1 w2 w3 w4 h1 h2 h3 h4 < <(od -An -tu1 -j16 -N8 "$PNG")
+PW=$(( (w1<<24)|(w2<<16)|(w3<<8)|w4 )); PH=$(( (h1<<24)|(h2<<16)|(h3<<8)|h4 ))
+
+# Fit it into terminal cells, keeping the shape (cells are about twice as tall as wide)
+read -r LW LH < <(awk -v pw="$PW" -v ph="$PH" \
+  -v h="${ORBIT_FETCH_HEIGHT:-14}" -v maxw="${ORBIT_FETCH_MAXW:-44}" -v cell="${ORBIT_FETCH_CELL:-2.1}" '
+  BEGIN { w = h * cell * pw / ph
+          if (w > maxw) { w = maxw; h = w / (cell * pw / ph) }
+          printf "%d %d\n", w + 0.5, h + 0.5 }')
+
+exec fastfetch -c "$CFG" \
+  --logo-type kitty-direct --logo "$PNG" \
+  --logo-width "$LW" --logo-height "$LH" \
+  --logo-padding-top 1 --logo-padding-left 2 --logo-padding-right 3
