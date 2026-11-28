@@ -109,11 +109,8 @@ def sun(N=36):
     pal=np.array([hexc(p) for p in ['#c8452b','#e8722a','#e9b44c','#f7dc9a','#fff4d6']])
     q=np.clip(heat*5+(BAYER[Y%4,X%4]-.5)*.7,0,4).astype(int)
     disk=d<=R
-    cut=np.zeros_like(disk)
-    for y0,h in [(.22,.07),(.42,.09),(.64,.11)]: cut|=(dy/R>y0)&(dy/R<y0+h)
-    m=disk&~cut
+    m=disk
     img[m,:3]=pal[q][m]; img[m,3]=255
-    img[disk&cut,3]=0
     return crop(img)
 
 def paste(canvas, im, x, y):
