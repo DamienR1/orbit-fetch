@@ -86,7 +86,10 @@
     {
       "type": "battery",
       "key": "   Battery     ",
-      "format": "{capacity-bar}  {capacity}"
+      "format": "{capacity-bar}  {capacity}",
+      "percent": {
+        "type": 3
+      }
     },
     {
       "type": "custom",
