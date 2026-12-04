@@ -19,9 +19,21 @@
       "keys": "@KEYS@",
       "title": "@TITLE@",
       "output": "@OUTPUT@"
+    },
+    "bar": {
+      "char": {
+        "elapsed": "■",
+        "total": "-"
+      },
+      "border": {
+        "left": "[ ",
+        "right": " ]"
+      },
+      "width": 10
     }
   },
   "modules": [
+    "break",
     {
       "type": "custom",
       "format": "── SYSTEM ──────────────────────────",
@@ -70,6 +82,11 @@
       "key": "   Disk        ",
       "hideFolders": "/boot:/boot/efi:/efi",
       "format": "{size-used} / {size-total} ({size-percentage})"
+    },
+    {
+      "type": "battery",
+      "key": "   Battery     ",
+      "format": "{capacity-bar}  {capacity}"
     },
     {
       "type": "custom",
