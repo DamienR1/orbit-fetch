@@ -1,5 +1,5 @@
 // orbit-fetch fastfetch config (template).
-// @KEYS@ and @OUTPUT@ are filled in each run: from your Retro Orbit theme
+// @KEYS@, @TITLE@ and @OUTPUT@ are filled in each run: from your Retro Orbit theme
 // (~/.config/fastfetch/retro-orbit.jsonc) when it's installed, otherwise
 // with the "orbit" colors.
 {
@@ -13,10 +13,13 @@
     "separator": "  ",
     "color": {
       "keys": "@KEYS@",
+      "title": "@TITLE@",
       "output": "@OUTPUT@"
     }
   },
   "modules": [
+    "title",
+    { "type": "separator", "string": "-" },
     { "type": "os", "key": "os" },
     { "type": "board", "key": "board" },
     { "type": "cpu", "key": "cpu" },
@@ -35,6 +38,8 @@
       "showIpv6": false,
       "showPrefixLen": false,
       "compact": true
-    }
+    },
+    "break",
+    { "type": "colors", "symbol": "block" }
   ]
 }

@@ -24,16 +24,17 @@ command -v fastfetch >/dev/null 2>&1 || { echo "orbit-fetch: fastfetch is not in
 if [ -n "${ORBIT_FETCH_CONFIG:-}" ]; then
   CFG="$ORBIT_FETCH_CONFIG"
 else
-  KEYS="38;2;232;116;44"; OUTPUT="38;2;243;230;200"     # orbit colors
+  KEYS="38;2;232;116;44"; TITLE="38;2;233;180;76"; OUTPUT="38;2;243;230;200"   # orbit colors
   RO="$CONF_HOME/fastfetch/retro-orbit.jsonc"
   if [ -f "$RO" ]; then
     v=$(sed -n 's/.*"keys": *"\([^"]*\)".*/\1/p' "$RO" | head -n1);   [ -n "$v" ] && KEYS="$v"
+    v=$(sed -n 's/.*"title": *"\([^"]*\)".*/\1/p' "$RO" | head -n1);  [ -n "$v" ] && TITLE="$v"
     v=$(sed -n 's/.*"output": *"\([^"]*\)".*/\1/p' "$RO" | head -n1); [ -n "$v" ] && OUTPUT="$v"
   fi
   CACHE="${XDG_CACHE_HOME:-$HOME/.cache}/orbit-fetch"
   mkdir -p "$CACHE"
   CFG="$CACHE/fastfetch.jsonc"
-  sed -e "s/@KEYS@/$KEYS/" -e "s/@OUTPUT@/$OUTPUT/" "$SHARE/fastfetch.jsonc" > "$CFG"
+  sed -e "s/@KEYS@/$KEYS/" -e "s/@TITLE@/$TITLE/" -e "s/@OUTPUT@/$OUTPUT/" "$SHARE/fastfetch.jsonc" > "$CFG"
 fi
 
 shopt -s nullglob
