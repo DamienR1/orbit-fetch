@@ -1,16 +1,20 @@
 // orbit-fetch fastfetch config (template).
 // @KEYS@, @TITLE@ and @OUTPUT@ are filled in each run: from your Retro Orbit theme
 // (~/.config/fastfetch/retro-orbit.jsonc) when it's installed, otherwise
-// with the "orbit" colors.
+// with the "orbit" colors. Section headers use the title color.
 {
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
   "logo": {
     "type": "builtin",
     "source": "arch_small",
-    "padding": { "top": 1, "left": 2, "right": 3 }
+    "padding": {
+      "top": 1,
+      "left": 2,
+      "right": 3
+    }
   },
   "display": {
-    "separator": "  ",
+    "separator": "",
     "color": {
       "keys": "@KEYS@",
       "title": "@TITLE@",
@@ -18,28 +22,68 @@
     }
   },
   "modules": [
-    "title",
-    { "type": "separator", "string": "-" },
-    { "type": "os", "key": "os" },
-    { "type": "board", "key": "board" },
-    { "type": "cpu", "key": "cpu" },
-    { "type": "memory", "key": "ram" },
-    { "type": "gpu", "key": "gpu" },
     {
-      "type": "disk",
-      "key": "disk",
-      "folders": "/",
-      "format": "{size-used} / {size-total} ({size-percentage})"
+      "type": "custom",
+      "format": "── SYSTEM ──────────────────────────",
+      "outputColor": "@TITLE@"
     },
     {
-      "type": "localip",
-      "key": "ip",
-      "showIpv4": true,
-      "showIpv6": false,
-      "showPrefixLen": false,
-      "compact": true
+      "type": "os",
+      "key": "   OS          "
+    },
+    {
+      "type": "kernel",
+      "key": "   Kernel      "
+    },
+    {
+      "type": "command",
+      "key": "   Hostname    ",
+      "text": "uname -n"
     },
     "break",
-    { "type": "colors", "symbol": "block" }
+    {
+      "type": "uptime",
+      "key": "   Uptime      "
+    },
+    {
+      "type": "disk",
+      "key": "   OS Age      ",
+      "folders": "/",
+      "format": "installed {create-time:10}  ({days} days ago)"
+    },
+    "break",
+    {
+      "type": "custom",
+      "format": "── HARDWARE ────────────────────────",
+      "outputColor": "@TITLE@"
+    },
+    {
+      "type": "board",
+      "key": "   Machine     ",
+      "format": "{name}"
+    },
+    {
+      "type": "cpu",
+      "key": "   CPU         "
+    },
+    {
+      "type": "gpu",
+      "key": "   GPU         "
+    },
+    {
+      "type": "memory",
+      "key": "   RAM         "
+    },
+    {
+      "type": "disk",
+      "key": "   Disk        ",
+      "hideFolders": "/boot:/boot/efi:/efi",
+      "format": "{size-used} / {size-total} ({size-percentage})"
+    },
+    "break",
+    {
+      "type": "colors",
+      "symbol": "block"
+    }
   ]
 }
