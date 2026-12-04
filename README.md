@@ -28,7 +28,7 @@ orbit-fetch saturn     # pick one
 orbit-fetch --list     # see the names
 ```
 
-Next to the picture it shows two sections. SYSTEM has OS, Kernel, Hostname, Uptime and OS Age (the install date). HARDWARE has Machine (motherboard), CPU, GPU, RAM and every mounted disk. The color squares go underneath. To change that list, edit `~/.local/share/orbit-fetch/fastfetch.jsonc`. To use a fastfetch config of your own, set `ORBIT_FETCH_CONFIG`.
+Next to the picture it shows two sections. SYSTEM has OS, Hostname, Uptime and OS Age (the install date). HARDWARE has Machine (motherboard), CPU, GPU and every mounted disk. A line and the color squares go underneath. To change that list, edit `~/.local/share/orbit-fetch/fastfetch.jsonc`. To use a fastfetch config of your own, set `ORBIT_FETCH_CONFIG`.
 
 If you use Retro Orbit, the colors come from your current theme, so they change when you run `retro-theme`. Without Retro Orbit, it uses the "orbit" colors.
 

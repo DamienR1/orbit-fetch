@@ -32,15 +32,10 @@
       "key": "   OS          "
     },
     {
-      "type": "kernel",
-      "key": "   Kernel      "
-    },
-    {
       "type": "command",
       "key": "   Hostname    ",
       "text": "uname -n"
     },
-    "break",
     {
       "type": "uptime",
       "key": "   Uptime      "
@@ -49,9 +44,8 @@
       "type": "disk",
       "key": "   OS Age      ",
       "folders": "/",
-      "format": "installed {create-time:10}  ({days} days ago)"
+      "format": "installed {create-time:10}"
     },
-    "break",
     {
       "type": "custom",
       "format": "── HARDWARE ────────────────────────",
@@ -68,11 +62,8 @@
     },
     {
       "type": "gpu",
-      "key": "   GPU         "
-    },
-    {
-      "type": "memory",
-      "key": "   RAM         "
+      "key": "   GPU         ",
+      "format": "{vendor} {name}"
     },
     {
       "type": "disk",
@@ -80,7 +71,11 @@
       "hideFolders": "/boot:/boot/efi:/efi",
       "format": "{size-used} / {size-total} ({size-percentage})"
     },
-    "break",
+    {
+      "type": "custom",
+      "format": "────────────────────────────────────",
+      "outputColor": "@TITLE@"
+    },
     {
       "type": "colors",
       "symbol": "block"
