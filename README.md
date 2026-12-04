@@ -28,7 +28,9 @@ orbit-fetch saturn     # pick one
 orbit-fetch --list     # see the names
 ```
 
-If you use Retro Orbit, orbit-fetch reads `~/.config/fastfetch/retro-orbit.jsonc`. The info panel then changes color when you run `retro-theme`. Without Retro Orbit, it uses the config that comes with orbit-fetch.
+Next to the picture it shows: os, board (motherboard), cpu, ram, gpu, disk (used / total for `/`) and ip (local IPv4). To change that list, edit `~/.local/share/orbit-fetch/fastfetch.jsonc`. To use a fastfetch config of your own, set `ORBIT_FETCH_CONFIG`.
+
+If you use Retro Orbit, the colors come from your current theme, so they change when you run `retro-theme`. Without Retro Orbit, it uses the "orbit" colors.
 
 Outside kitty, orbit-fetch runs plain fastfetch with its normal logo.
 
@@ -42,7 +44,7 @@ Set any of these in `~/.zshrc` above the orbit-fetch line:
 | `ORBIT_FETCH_MAXW` | `44` | The widest a picture can get, in columns (affects the ringed planets and the solar system) |
 | `ORBIT_FETCH_CELL` | `2.1` | Your font's cell height ÷ width. Raise it if planets look squashed, lower it if they look stretched. |
 | `ORBIT_FETCH_ONLY` | all | Only pick from these, e.g. `"earth saturn sun"` |
-| `ORBIT_FETCH_CONFIG` | — | Use a different fastfetch config |
+| `ORBIT_FETCH_CONFIG` | — | Use your own fastfetch config instead (shows whatever that config lists) |
 
 For example: `export ORBIT_FETCH_ONLY="saturn violet neptune solar-system"`
 
