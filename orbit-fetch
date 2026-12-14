@@ -57,8 +57,26 @@ else
   PNG="${pool[RANDOM % ${#pool[@]}]}"
 fi
 
-# Not in kitty? Just run fastfetch with its normal logo.
-if [ -z "${KITTY_WINDOW_ID:-}" ] && [ "${TERM:-}" != "xterm-kitty" ]; then
+# foot can say TERM=xterm-256color (Omarchy sets that), so also look for it among the
+# shell's parent processes
+in_foot() {
+  local pid=$PPID comm i
+  for i in 1 2 3 4; do
+    [ "$pid" -gt 1 ] 2>/dev/null || return 1
+    comm=$(cat "/proc/$pid/comm" 2>/dev/null)
+    [ "$comm" = foot ] && return 0
+    pid=$(awk '{print $4}' "/proc/$pid/stat" 2>/dev/null)
+  done
+  return 1
+}
+
+# kitty draws the planet with its graphics protocol; foot (Omarchy's terminal) with sixel.
+# Anywhere else: fastfetch with its normal logo.
+if [ -n "${KITTY_WINDOW_ID:-}" ] || [ "${TERM:-}" = "xterm-kitty" ]; then
+  LOGO_TYPE=kitty-direct
+elif [[ ${TERM:-} == foot* ]] || in_foot; then
+  LOGO_TYPE=sixel
+else
   exec fastfetch -c "$CFG"
 fi
 
@@ -74,6 +92,6 @@ read -r LW LH < <(awk -v pw="$PW" -v ph="$PH" \
           printf "%d %d\n", w + 0.5, h + 0.5 }')
 
 exec fastfetch -c "$CFG" \
-  --logo-type kitty-direct --logo "$PNG" \
+  --logo-type "$LOGO_TYPE" --logo "$PNG" \
   --logo-width "$LW" --logo-height "$LH" \
   --logo-padding-top 1 --logo-padding-left 2 --logo-padding-right 3
